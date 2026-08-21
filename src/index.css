@@ -11,25 +11,3 @@ html {
 body {
   @apply bg-neutral-950 text-neutral-100 antialiased;
 }
-
-.text-shimmer {
-  background: linear-gradient(
-    100deg,
-    #f5f3ff 30%,
-    #c084fc 45%,
-    #f5f3ff 55%,
-    #f5f3ff 100%
-  );
-  background-size: 250% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shimmer 5s linear infinite;
-}
-
-@keyframes shimmer {
-  to {
-    background-position: -150% center;
-  }
-}
-
