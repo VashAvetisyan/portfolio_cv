@@ -1,10 +1,99 @@
+import { useRef } from 'react'
+import { gsap } from 'gsap'
+import { useGSAP } from '@gsap/react'
+
 export default function Hero() {
+  const root = useRef<HTMLElement>(null)
+
+  useGSAP(
+    () => {
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
+
+      tl.from('.hero-eyebrow', { y: 20, opacity: 0, duration: 0.6 })
+        .from(
+          '.hero-name',
+          { y: 40, opacity: 0, duration: 0.9 },
+          '-=0.3',
+        )
+        .from(
+          '.hero-tagline',
+          { y: 20, opacity: 0, duration: 0.7 },
+          '-=0.5',
+        )
+        .from(
+          '.hero-cta',
+          { y: 20, opacity: 0, duration: 0.6 },
+          '-=0.4',
+        )
+        .from(
+          '.hero-scroll-cue',
+          { opacity: 0, duration: 0.6 },
+          '-=0.2',
+        )
+
+      gsap.to('.hero-blob-1', {
+        x: 60,
+        y: -40,
+        duration: 9,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+      })
+      gsap.to('.hero-blob-2', {
+        x: -50,
+        y: 50,
+        duration: 11,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+      })
+
+      gsap.to('.hero-scroll-cue', {
+        y: 10,
+        duration: 1.2,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+      })
+    },
+    { scope: root },
+  )
+
   return (
     <section
+      ref={root}
       id="hero"
-      className="flex min-h-svh items-center justify-center"
+      className="relative flex min-h-svh items-center justify-center overflow-hidden bg-neutral-950"
     >
-      <h1 className="text-4xl font-semibold text-neutral-100">Hero</h1>
+      <div className="pointer-events-none absolute inset-0">
+        <div className="hero-blob-1 absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-violet-600/30 blur-3xl" />
+        <div className="hero-blob-2 absolute -right-24 bottom-1/4 h-96 w-96 rounded-full bg-fuchsia-500/20 blur-3xl" />
+      </div>
+
+      <div className="relative z-10 flex flex-col items-center px-6 text-center">
+        <p className="hero-eyebrow mb-4 text-sm font-medium uppercase tracking-[0.3em] text-violet-400">
+          Frontend Developer
+        </p>
+        <h1 className="hero-name text-5xl font-bold tracking-tight text-neutral-50 sm:text-7xl">
+          Vash Avetisyan
+        </h1>
+        <p className="hero-tagline mt-6 max-w-xl text-lg text-neutral-400">
+          Ես կառուցում եմ արագ, մաքուր և տպավորիչ վեբ ինտերֆեյսներ, որտեղ
+          դիզայնը և կոդը աշխատում են միասին։
+        </p>
+        <a
+          href="#projects"
+          className="hero-cta mt-10 rounded-full bg-violet-600 px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-violet-500"
+        >
+          Տեսնել աշխատանքները
+        </a>
+      </div>
+
+      <div className="hero-scroll-cue absolute bottom-10 left-1/2 z-10 -translate-x-1/2">
+        <div className="flex h-10 w-6 items-start justify-center rounded-full border border-neutral-600 p-1.5">
+          <div className="h-1.5 w-1.5 rounded-full bg-neutral-400" />
+        </div>
+      </div>
     </section>
   )
 }
