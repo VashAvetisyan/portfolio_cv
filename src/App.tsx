@@ -1,18 +1,22 @@
+import Nav from './components/layout/Nav'
+import Footer from './components/layout/Footer'
 import Hero from './components/sections/Hero'
 import About from './components/sections/About'
 import Projects from './components/sections/Projects'
-import Skills from './components/sections/Skills'
 import Contact from './components/sections/Contact'
 
 function App() {
   return (
-    <main>
-      <Hero />
-      <About />
-      <Projects />
-      <Skills />
-      <Contact />
-    </main>
+    <>
+      <Nav />
+      <main className="pt-16 md:pt-28">
+        <Hero />
+        <Projects />
+        <About />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   )
 }
 

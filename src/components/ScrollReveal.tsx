@@ -7,11 +7,13 @@ export default function ScrollReveal({
   className,
   y = 60,
   delay = 0,
+  duration = 0.9,
 }: {
   children: ReactNode
   className?: string
   y?: number
   delay?: number
+  duration?: number
 }) {
   const root = useRef<HTMLDivElement>(null)
 
@@ -20,7 +22,7 @@ export default function ScrollReveal({
       gsap.from(root.current, {
         y,
         opacity: 0,
-        duration: 0.9,
+        duration,
         delay,
         ease: 'power3.out',
         scrollTrigger: {
