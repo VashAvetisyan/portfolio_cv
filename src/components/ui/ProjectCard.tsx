@@ -15,7 +15,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         src={project.thumbnail}
         alt={project.title}
         shape="rect"
-        className="aspect-517/341 w-full shrink-0 lg:w-[43%]"
+        className={`w-full shrink-0 self-start lg:w-[43%] ${project.thumbnail ? '' : 'aspect-517/341'}`}
       />
       <div className="flex flex-1 flex-col gap-4">
         <div className="flex items-start justify-between gap-4">

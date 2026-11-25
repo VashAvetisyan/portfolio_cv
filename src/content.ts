@@ -1,4 +1,6 @@
 import tmHubImg from './assets/projects/tm-hub.png'
+import tmHubSiteImg from './assets/projects/tmhub-site.png'
+import lilxImg from './assets/projects/lilx.png'
 import shopAppImg from './assets/projects/shop-app.png'
 import busyBeeImg from './assets/projects/busy-bee.png'
 import todoListImg from './assets/projects/todo-list.png'
@@ -6,7 +8,7 @@ import todoListImg from './assets/projects/todo-list.png'
 export const NAME = 'Vashington Avetisyan'
 export const ROLE = 'Frontend Developer'
 export const LOCATION = 'Yerevan, Armenia'
-export const PHONE = '+374 44 454 9574'
+export const PHONE = '+374 44 549 574'
 export const EMAIL = 'avetisyanvashington@gmail.com'
 export const INITIALS = NAME.split(' ')
   .map((part) => part[0])
@@ -38,11 +40,29 @@ export interface Project {
 export const PROJECTS: Project[] = [
   {
     id: 'tm-hub',
-    title: 'TM Hub',
+    title: 'CRM TM Hub',
     description: 'An order and task management dashboard for tracking orders, statuses, and team progress in real time.',
     tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'TanStack React Query', 'Zustand'],
     liveUrl: 'https://crm.tmhub.am/dashboard',
     thumbnail: tmHubImg,
+  },
+  {
+    id: 'tm-hub-site',
+    title: 'TM Hub',
+    description:
+      'The multilingual marketing website for TM Hub, a business management platform for orders, warehouse, finances and staff, with industry solutions, product showcase and blog.',
+    tags: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'Server Components'],
+    liveUrl: 'https://tmhub.am/hy',
+    thumbnail: tmHubSiteImg,
+  },
+  {
+    id: 'lilx',
+    title: 'LilX',
+    description:
+      'A restaurant ordering system with separate apps for customer kiosks, cashier POS, kitchen order board, queue display, ad screens and an admin panel.',
+    tags: ['React 19', 'TypeScript', 'Next.js 15', 'Vite', 'Tailwind CSS v4', 'Zustand', 'TanStack Query', 'WebSocket', 'Turborepo'],
+    liveUrl: 'https://lilx.tmhub.am',
+    thumbnail: lilxImg,
   },
   {
     id: 'shop-app',

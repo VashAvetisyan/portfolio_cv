@@ -13,7 +13,7 @@ export default function ImagePlaceholder({ src, alt, shape = 'rect', className =
   return (
     <div className={`relative overflow-visible ${roundedClass} ${className}`}>
       {src ? (
-        <img src={src} alt={alt} className={`h-full w-full object-cover ${roundedClass}`} />
+        <img src={src} alt={alt} className={`block h-full w-full object-cover ${roundedClass}`} />
       ) : (
         <div className={`flex h-full w-full items-center justify-center bg-placeholder ${roundedClass}`}>
           <ImageIcon className="h-1/5 w-1/5 text-black/30" aria-hidden="true" />
