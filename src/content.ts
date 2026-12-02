@@ -4,6 +4,8 @@ import lilxImg from './assets/projects/lilx.png'
 import shopAppImg from './assets/projects/shop-app.png'
 import busyBeeImg from './assets/projects/busy-bee.png'
 import todoListImg from './assets/projects/todo-list.png'
+import mediaAdImg from './assets/projects/media-ad.png'
+
 
 export const NAME = 'Vashington Avetisyan'
 export const ROLE = 'Frontend Developer'
@@ -63,6 +65,15 @@ export const PROJECTS: Project[] = [
     tags: ['React 19', 'TypeScript', 'Next.js 15', 'Vite', 'Tailwind CSS v4', 'Zustand', 'TanStack Query', 'WebSocket', 'Turborepo'],
     liveUrl: 'https://lilx.tmhub.am',
     thumbnail: lilxImg,
+  },
+  {
+    id: 'mediad',
+    title: 'MediAd',
+    description:
+      'MediaAD is an online advertising marketplace that connects advertisers with media owners, making it easy to discover, compare, and book ad placements in one place.',
+    tags: ['React 19', 'TypeScript', 'Next.js 15', 'Vite', 'Tailwind CSS v4', 'Zustand', 'TanStack Query', 'WebSocket', 'Turborepo'],
+    liveUrl: 'https://mediad-frontend.vercel.app',
+    thumbnail: mediaAdImg,
   },
   {
     id: 'shop-app',
